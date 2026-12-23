@@ -9,21 +9,24 @@
 <style>
 :root{color-scheme:light;--ink:#1d302b;--muted:#63736b;--paper:#f5f5ef;--card:#fff;--accent:#225b49;--line:#dae1d9;--red:#a52b32}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif}main{max-width:580px;margin:auto;padding:36px 20px max(28px,env(safe-area-inset-bottom))}h1{font-size:26px;letter-spacing:-.04em;margin:0 0 24px}h2{font-size:18px;margin:0 0 15px}label{display:block;font-size:14px;font-weight:650;margin-bottom:6px}.summary{background:#193e33;color:#fff;border-radius:22px;padding:24px;margin-bottom:20px}.summary p{margin:0;color:#cfdfd7;font-size:14px}.balance{display:block;font-size:clamp(36px,9vw,50px);font-weight:650;letter-spacing:-.045em;margin:8px 0 22px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.balance.negative{color:#ffb2ad}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #527064;padding-top:16px}.stats strong{display:block;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}input{width:100%;min-width:0;border:1px solid #cbd5cc;border-radius:10px;background:#fff;padding:12px;font:inherit;color:var(--ink)}input:focus,button:focus-visible{outline:3px solid #83b6a4;outline-offset:2px}.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,110px);gap:10px}.primary{width:100%;margin-top:16px;padding:13px;background:var(--accent);color:white;border:0;border-radius:10px;font:inherit;font-weight:650;cursor:pointer}.expense{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.expense:last-child{border:0}.expense-name{flex:1;min-width:0;overflow-wrap:anywhere}.expense-amount{font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.remove{border:0;background:#f3f5f2;border-radius:9px;color:var(--muted);font:inherit;cursor:pointer;min-width:44px;min-height:44px}.empty,.foot,.status{font-size:13px;color:var(--muted)}.foot{text-align:center;padding:6px 12px}.status{margin:10px 0 0;color:var(--red)}.status:empty{display:none}@media(max-width:360px){main{padding:24px 14px}.panel{padding:16px}.fields{grid-template-columns:1fr}}
 .backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.secondary{padding:11px 8px;min-height:44px;background:#fff;border:1px solid #a8bcb1;border-radius:10px;color:var(--accent);font:inherit;font-weight:650;cursor:pointer}.secondary:disabled{opacity:.5;cursor:default}.backup-note{font-size:13px;color:var(--muted);margin:0 0 14px}.restore-preview{margin-top:16px;padding:14px;background:#f5f5ef;border-radius:12px}.restore-preview p{margin:0 0 10px}.restore-preview .primary{margin-top:0}.restore-preview .secondary{width:100%;margin-top:8px}.backup-feedback{font-size:13px;margin:10px 0 0;color:var(--accent)}.backup-feedback.error{color:var(--red)}.backup-feedback:empty{display:none}[hidden]{display:none!important}.file-label{margin-top:16px}.prior{margin-top:10px;width:100%}@media(max-width:360px){.backup-actions{grid-template-columns:1fr}}
+.version{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}h3{font-size:15px;margin:20px 0 10px}select{width:100%;min-height:45px;border:1px solid #cbd5cc;border-radius:10px;background:white;color:var(--ink);font:inherit;padding:11px}form label:not(:first-child){margin-top:13px}.full{width:100%;margin-top:12px}.source-card{border-bottom:1px solid var(--line);padding:14px 0}.source-card:first-child{padding-top:0}.source-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.source-head strong{overflow-wrap:anywhere}.source-left{font-size:20px;font-weight:650;white-space:nowrap}.source-left.negative{color:var(--red)}.source-meta{font-size:13px;color:var(--muted);margin:5px 0 9px}.source-card details summary{color:var(--accent);cursor:pointer;font-size:14px;min-height:40px;display:flex;align-items:center}.source-card details label{margin-top:8px}.source-card .secondary{margin-top:10px}.expense{display:block}.expense-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.expense-name{flex:1}.expense-source-label{font-size:12px;color:var(--muted);font-weight:500}.expense select{font-size:16px}.source-card .remove{margin-left:8px;padding:0 10px}.source-card .remove[disabled]{opacity:.4}#sources:empty{display:none}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Money Planner</h1></header>
+<header><h1>Money Planner <span class="version">1.2</span></h1></header>
 <section class="summary" aria-label="Balance overview">
 <p>Remaining balance</p>
 <output class="balance" id="remaining" aria-live="polite">$0.00</output>
-<div class="stats"><div><p>Starting balance</p><strong id="starting">$0.00</strong></div><div><p>Total expenses</p><strong id="total">$0.00</strong></div></div>
+<div class="stats"><div><p>Total funding</p><strong id="starting">$0.00</strong></div><div><p>Total expenses</p><strong id="total">$0.00</strong></div></div>
 </section>
-<section class="panel"><label for="income">Starting balance ($)</label><input id="income" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="income-error"><p id="income-error" class="status" role="status"></p></section>
-<section class="panel">
-<h2>Add expense</h2>
-<form id="expense-form"><div class="fields"><div><label for="name">Expense name</label><input id="name" placeholder="Rent" required maxlength="80" autocomplete="off"></div><div><label for="amount">Amount ($)</label><input id="amount" type="text" inputmode="decimal" placeholder="0.00" required autocomplete="off"></div></div><button class="primary" type="submit">Add expense</button><p id="expense-error" class="status" role="status"></p></form>
-</section>
+<section class="panel" aria-labelledby="funding-title"><h2 id="funding-title">Funding sources</h2><div id="sources"></div>
+<form id="source-form"><h3>Add funding source</h3><label for="source-name">Source name</label><input id="source-name" placeholder="Paycheck 2" maxlength="80" required autocomplete="off"><label for="source-amount">Available amount ($)</label><input id="source-amount" inputmode="decimal" placeholder="0.00" required autocomplete="off"><button type="submit" class="secondary full">Add source</button></form><p id="source-error" class="status" role="status"></p></section>
+<section class="panel"><h2>Add expense</h2><form id="expense-form">
+<label for="amount">Amount ($)</label><input id="amount" inputmode="decimal" placeholder="0.00" required autocomplete="off">
+<label for="name">Expense name</label><input id="name" placeholder="Rent, phone bill, groceries…" required maxlength="80" autocomplete="off">
+<label for="expense-source">Pay from</label><select id="expense-source" required></select>
+<button class="primary" type="submit">Add expense</button><p id="expense-error" class="status" role="status"></p></form></section>
 <section class="panel"><h2>Expenses</h2><div id="expenses"></div></section>
 <section class="panel" aria-labelledby="backup-title">
 <h2 id="backup-title">Backup &amp; restore</h2>
@@ -42,9 +45,10 @@
 <p class="foot" id="storage-status">Saved only in this browser. No account or bank connection.</p>
 </main>
 <script>
-// Money is stored in integer cents to avoid floating-point rounding errors.
-const KEY = 'money-planner-v1'; // Keep the original key so 1.0 data survives the update.
-const PREVIOUS_KEY = 'money-planner-previous-v1';
+const KEY = 'money-planner-v2';
+const LEGACY_KEY = 'money-planner-v1';
+const PREVIOUS_KEY = 'money-planner-previous-v2';
+const LEGACY_PREVIOUS_KEY = 'money-planner-previous-v1';
 const MAX_AMOUNT = 99999999999; // $999,999,999.99, matching the entry field.
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const $ = id => document.getElementById(id);
@@ -62,129 +66,121 @@ function toCents(value) {
   const [whole, fraction = ''] = text.split('.');
   return Number(whole || 0) * 100 + Number(fraction.padEnd(2, '0'));
 }
-let state = {income: 0, expenses: []};
-// Load the previous plan without ever sending it to a server.
-try {
-  const saved = JSON.parse(localStorage.getItem(KEY));
-  if (saved && Number.isSafeInteger(saved.income) && saved.income >= 0 && Array.isArray(saved.expenses)) {
-    state = {income: saved.income, expenses: saved.expenses.filter(item => item && typeof item.name === 'string' && Number.isSafeInteger(item.cents) && item.cents > 0)};
+
+const validName = name => typeof name === 'string' && !!name.trim() && name.length <= 80;
+const validAmount = cents => Number.isSafeInteger(cents) && cents >= 0 && cents <= MAX_AMOUNT;
+function sum(items, getter) {
+  let result = 0;
+  for (const item of items) {
+    result += getter(item);
+    if (!Number.isSafeInteger(result)) throw Error('The total is too large to calculate accurately.');
   }
-} catch {}
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); }
-  catch { $('storage-status').textContent = 'Browser storage unavailable. Your entries may not survive a refresh.'; }
+  return result;
 }
-function render() {
-  const total = state.expenses.reduce((sum, item) => sum + item.cents, 0);
-  const remaining = state.income - total;
-  $('starting').textContent = format(state.income);
-  $('total').textContent = format(total);
-  $('remaining').textContent = format(remaining);
-  $('remaining').classList.toggle('negative', remaining < 0);
-  const list = $('expenses');
-  list.replaceChildren();
-  if (!state.expenses.length) {
-    const empty = document.createElement('p');
-    empty.className = 'empty';
-    empty.textContent = 'No expenses added yet.';
-    list.append(empty);
-  }
-  state.expenses.forEach((item, index) => {
-    const row = document.createElement('div');
-    row.className = 'expense';
-    const name = document.createElement('span');
-    name.className = 'expense-name';
-    name.textContent = item.name;
-    const amount = document.createElement('span');
-    amount.className = 'expense-amount';
-    amount.textContent = format(item.cents);
-    const remove = document.createElement('button');
-    remove.className = 'remove';
-    remove.type = 'button';
-    remove.textContent = '×';
-    remove.setAttribute('aria-label', 'Remove ' + item.name);
-    remove.addEventListener('click', () => {
-      state.expenses.splice(index, 1);
-      save();
-      render();
-    });
-    row.append(name, amount, remove);
-    list.append(row);
-  });
-}
-$('income').value = state.income ? decimal(state.income) : '';
-$('income').addEventListener('input', () => {
-  const cents = $('income').value.trim() === '' ? 0 : toCents($('income').value);
-  if (cents === null) { $('income-error').textContent = 'Enter a valid amount with up to two decimals.'; return; }
-  $('income-error').textContent = '';
-  state.income = cents;
-  save();
-  render();
-});
-$('expense-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const name = $('name').value.trim();
-  const cents = toCents($('amount').value);
-  if (!name || cents === null || cents <= 0) {
-    $('expense-error').textContent = 'Enter an expense name and positive amount.';
-    return;
-  }
-  if (!Number.isSafeInteger(state.expenses.reduce((sum, item) => sum + item.cents, 0) + cents)) {
-    $('expense-error').textContent = 'The total is too large to calculate accurately.';
-    return;
-  }
-  state.expenses.push({name, cents});
-  $('expense-error').textContent = '';
-  event.target.reset();
-  save();
-  render();
-  $('name').focus();
-});
-// Backup files are versioned, validated before use, and never sent over the network.
 function validatePlan(plan) {
-  if (!plan || typeof plan !== 'object' || Array.isArray(plan) ||
-      !Number.isSafeInteger(plan.income) || plan.income < 0 || plan.income > MAX_AMOUNT ||
-      !Array.isArray(plan.expenses)) throw new Error('Invalid plan or starting balance.');
-  let total = 0;
-  const expenses = plan.expenses.map(item => {
-    if (!item || typeof item !== 'object' || Array.isArray(item) ||
-        typeof item.name !== 'string' || !item.name.trim() || item.name.length > 80 ||
-        !Number.isSafeInteger(item.cents) || item.cents <= 0 || item.cents > MAX_AMOUNT) {
-      throw new Error('A backup expense has an invalid name or amount.');
-    }
-    total += item.cents;
-    if (!Number.isSafeInteger(total)) throw new Error('The total expense amount is too large.');
-    return {name: item.name, cents: item.cents};
+  if (!plan || !Array.isArray(plan.sources) || !plan.sources.length || !Array.isArray(plan.expenses)) throw Error('Invalid funding sources or expenses.');
+  const ids = new Set();
+  const sources = plan.sources.map(s => {
+    if (!s || typeof s.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(s.id) || ids.has(s.id) || !validName(s.name) || !validAmount(s.cents)) throw Error('Invalid or duplicate funding source.');
+    ids.add(s.id); return {id:s.id,name:s.name,cents:s.cents};
   });
-  return {income: plan.income, expenses};
+  const expenses = plan.expenses.map(e => {
+    if (!e || !validName(e.name) || !validAmount(e.cents) || !e.cents || !ids.has(e.sourceId)) throw Error('Invalid expense or missing funding source.');
+    return {name:e.name,cents:e.cents,sourceId:e.sourceId};
+  });
+  sum(sources,s=>s.cents); sum(expenses,e=>e.cents);
+  return {sources,expenses};
 }
-function makeBackup(plan) {
-  return {format: 'money-planner', version: 1, exportedAt: new Date().toISOString(), plan: validatePlan(plan)};
+function migrateLegacy(plan) {
+  if (!plan || !validAmount(plan.income) || !Array.isArray(plan.expenses)) throw Error('Invalid older plan.');
+  return validatePlan({sources:[{id:'original',name:'Starting balance',cents:plan.income}],expenses:plan.expenses.map(e=>({name:e.name,cents:e.cents,sourceId:'original'}))});
 }
+function readStored(raw) {
+  const plan=JSON.parse(raw);
+  return Array.isArray(plan?.sources) ? validatePlan(plan) : migrateLegacy(plan);
+}
+function totals(plan) {
+  const income=sum(plan.sources,s=>s.cents), expenses=sum(plan.expenses,e=>e.cents);
+  const allocations=new Map(plan.sources.map(s=>[s.id,0]));
+  for (const e of plan.expenses) allocations.set(e.sourceId,allocations.get(e.sourceId)+e.cents);
+  return {income,expenses,remaining:income-expenses,allocations};
+}
+function makeBackup(plan) {return {format:'money-planner',version:2,exportedAt:new Date().toISOString(),plan:validatePlan(plan)};}
 function readBackup(text) {
-  let data;
-  try { data = JSON.parse(text); } catch { throw new Error('This is not valid JSON.'); }
-  if (!data || data.format !== 'money-planner' || data.version !== 1) {
-    throw new Error('Unrecognized or unsupported Money Planner backup.');
-  }
-  return validatePlan(data.plan);
+  let data; try {data=JSON.parse(text);} catch {throw Error('This is not valid JSON.');}
+  if (data?.format !== 'money-planner') throw Error('Unrecognized Money Planner backup.');
+  if (data.version===1) return migrateLegacy(data.plan);
+  if (data.version===2) return validatePlan(data.plan);
+  throw Error('Unsupported Money Planner backup version.');
 }
+let state={sources:[{id:'original',name:'Paycheck 1',cents:0}],expenses:[]};
+let loadError=false;
+try {
+  const current=localStorage.getItem(KEY), legacy=localStorage.getItem(LEGACY_KEY);
+  if (current!==null) state=validatePlan(JSON.parse(current));
+  else if (legacy!==null) state=migrateLegacy(JSON.parse(legacy));
+} catch {loadError=true;$('storage-status').textContent='Stored data could not be read. It has not been overwritten. Restore a valid backup only after exporting the original browser data if possible.';}
+function commit(next) {
+  if(loadError) throw Error('Stored data is unreadable. Changes are blocked to protect it.');
+  const valid=validatePlan(next);
+  try {localStorage.setItem(KEY,JSON.stringify(valid));}
+  catch {throw Error('Unable to save. Your previous plan is unchanged; export a backup and check browser storage.');}
+  state=valid; render();
+}
+const copy = () => JSON.parse(JSON.stringify(state));
+function el(tag,cls,text) {const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+function sourceSelect(select,selected) {
+  select.replaceChildren();
+  for(const s of state.sources) {const option=el('option','',s.name);option.value=s.id;select.append(option);}
+  select.value=state.sources.some(s=>s.id===selected)?selected:state.sources[0].id;
+}
+function attempt(next,status) {
+  try {commit(next);$(status).textContent='';return true;}
+  catch(e){$(status).textContent=e.message;return false;}
+}
+let sequence=0;
+function newId(){let id;do{id='source-'+Date.now().toString(36)+'-'+(++sequence).toString(36);}while(state.sources.some(s=>s.id===id));return id;}
+function render() {
+  const t=totals(state);
+  $('starting').textContent=format(t.income);$('total').textContent=format(t.expenses);$('remaining').textContent=format(t.remaining);$('remaining').classList.toggle('negative',t.remaining<0);
+  const sourceList=$('sources');sourceList.replaceChildren();
+  for(const s of state.sources){
+    const allocated=t.allocations.get(s.id), left=s.cents-allocated;
+    const card=el('div','source-card'), head=el('div','source-head'), bal=el('span','source-left'+(left<0?' negative':''),format(left)+' left');
+    head.append(el('strong','',s.name),bal);card.append(head,el('p','source-meta',format(s.cents)+' available · '+format(allocated)+' assigned'));
+    const details=el('details'),summary=el('summary','','Edit source'),nameLabel=el('label','','Source name'),name=el('input'),amountLabel=el('label','','Available amount ($)'),amount=el('input');
+    name.value=s.name;name.maxLength=80;name.id='name-'+s.id;nameLabel.htmlFor=name.id;amount.value=decimal(s.cents);amount.inputMode='decimal';amount.id='amount-'+s.id;amountLabel.htmlFor=amount.id;
+    const save=el('button','secondary','Save source');save.type='button';
+    save.addEventListener('click',()=>{const cents=toCents(amount.value);if(!validName(name.value.trim())||cents===null){$('source-error').textContent='Enter a valid name and amount.';return;}const next=copy(), target=next.sources.find(x=>x.id===s.id);target.name=name.value.trim();target.cents=cents;attempt(next,'source-error');});
+    const remove=el('button','remove','Remove');remove.type='button';remove.disabled=state.sources.length===1||state.expenses.some(e=>e.sourceId===s.id)||s.cents!==0;remove.title='A source must have a zero balance and no assigned expenses before removal.';
+    remove.addEventListener('click',()=>{if(state.sources.length===1||state.expenses.some(e=>e.sourceId===s.id)||s.cents!==0)return;const next=copy();next.sources=next.sources.filter(x=>x.id!==s.id);attempt(next,'source-error');});
+    details.append(summary,nameLabel,name,amountLabel,amount,save,remove);
+    if(remove.disabled)details.append(el('p','source-meta','To remove a source, first move its expenses and set its amount to zero. Keep at least one source.'));
+    card.append(details);sourceList.append(card);
+  }
+  sourceSelect($('expense-source'),$('expense-source').value);
+  const list=$('expenses');list.replaceChildren();
+  if(!state.expenses.length)list.append(el('p','empty','No expenses added yet.'));
+  state.expenses.forEach((item,index)=>{
+    const row=el('div','expense'),top=el('div','expense-top'),remove=el('button','remove','×');remove.type='button';remove.setAttribute('aria-label','Remove '+item.name);
+    remove.addEventListener('click',()=>{const next=copy();next.expenses.splice(index,1);attempt(next,'expense-error');});
+    top.append(el('span','expense-name',item.name),el('span','expense-amount',format(item.cents)),remove);
+    const label=el('label','expense-source-label','Pay from'),select=el('select');select.id='allocation-'+index;label.htmlFor=select.id;sourceSelect(select,item.sourceId);
+    select.addEventListener('change',()=>{const next=copy();next.expenses[index].sourceId=select.value;if(!attempt(next,'expense-error'))select.value=item.sourceId;});
+    row.append(top,label,select);list.append(row);
+  });
+}
+$('source-form').addEventListener('submit',e=>{e.preventDefault();const name=$('source-name').value.trim(),cents=toCents($('source-amount').value);if(!validName(name)||cents===null){$('source-error').textContent='Enter a source name and valid amount.';return;}const next=copy();next.sources.push({id:newId(),name,cents});if(attempt(next,'source-error'))e.target.reset();});
+$('expense-form').addEventListener('submit',e=>{e.preventDefault();const name=$('name').value.trim(),cents=toCents($('amount').value),sourceId=$('expense-source').value;if(!validName(name)||!cents){$('expense-error').textContent='Enter an expense name and positive amount.';return;}const next=copy();next.expenses.push({name,cents,sourceId});if(attempt(next,'expense-error')){$('name').value='';$('amount').value='';$('amount').focus();}});
 function csvText(value) {
   // Prevent spreadsheet formula execution from an expense name.
   let text = String(value);
   if (/^[\s\u0000-\u001F]*[=+\-@]|^[\t\r\n]/.test(text)) text = "'" + text;
   return '"' + text.replace(/"/g, '""') + '"';
 }
-function makeCSV(plan) {
-  const valid = validatePlan(plan);
-  const total = valid.expenses.reduce((sum, item) => sum + item.cents, 0);
-  return ['Type,Name,Amount (USD)',
-    'Starting balance,Starting balance,' + decimal(valid.income),
-    ...valid.expenses.map(item => 'Expense,' + csvText(item.name) + ',' + decimal(item.cents)),
-    'Total expenses,Total expenses,' + decimal(total),
-    'Remaining balance,Remaining balance,' + decimal(valid.income - total)
-  ].join('\r\n') + '\r\n';
-}
+
+function makeCSV(plan) {const valid=validatePlan(plan),t=totals(valid),names=new Map(valid.sources.map(s=>[s.id,s.name]));
+return ['Type,Name,Funding source,Amount (USD)',...valid.sources.map(s=>'Funding,'+csvText(s.name)+',,'+decimal(s.cents)),...valid.expenses.map(e=>'Expense,'+csvText(e.name)+','+csvText(names.get(e.sourceId))+','+decimal(e.cents)),...valid.sources.map(s=>'Source remaining,'+csvText(s.name)+',,'+decimal(s.cents-t.allocations.get(s.id))),'Total funding,,,'+decimal(t.income),'Total expenses,,,'+decimal(t.expenses),'Remaining balance,,,'+decimal(t.remaining)].join('\r\n')+'\r\n';}
 function downloadFile(name, content, mime) {
   const url = URL.createObjectURL(new Blob([content], {type:mime}));
   const a = document.createElement('a');
@@ -213,21 +209,10 @@ $('export-csv').addEventListener('click', () => {
   try { downloadFile('money-planner-' + dateStamp() + '.csv', '\uFEFF' + makeCSV(state), 'text/csv;charset=utf-8'); feedback('CSV download requested.'); }
   catch (error) { feedback(error.message, true); }
 });
-function previousPlan() {
-  try {
-    const raw = localStorage.getItem(PREVIOUS_KEY);
-    return raw === null ? null : validatePlan(JSON.parse(raw));
-  } catch { return null; }
-}
-function updatePrevious() { $('previous-backup').hidden = !previousPlan(); }
-$('previous-backup').addEventListener('click', () => {
-  try {
-    const previous = previousPlan();
-    if (!previous) throw new Error('No previous plan was found.');
-    exportPlan(previous, 'money-planner-previous');
-    feedback('Previous-plan backup download requested.');
-  } catch (error) { feedback(error.message, true); }
-});
+
+function previousPlan(){try{const raw=localStorage.getItem(PREVIOUS_KEY)??localStorage.getItem(LEGACY_PREVIOUS_KEY);return raw===null?null:readStored(raw);}catch{return null;}}
+function updatePrevious(){$('previous-backup').hidden=!previousPlan();}
+$('previous-backup').addEventListener('click',()=>{try{const p=previousPlan();if(!p)throw Error('No previous plan found.');exportPlan(p,'money-planner-previous');feedback('Previous-plan backup download requested.');}catch(e){feedback(e.message,true);}});
 let pendingRestore = null;
 let selectionNumber = 0;
 function hideRestore() {
@@ -248,7 +233,7 @@ $('import-file').addEventListener('change', async () => {
     if (selection !== selectionNumber) return;
     pendingRestore = plan;
     const total = plan.expenses.reduce((sum, item) => sum + item.cents, 0);
-    $('restore-summary').textContent = 'Backup preview: ' + format(plan.income) + ' starting balance, ' + plan.expenses.length + ' expenses, ' + format(plan.income - total) + ' remaining.';
+    $('restore-summary').textContent = 'Backup preview: ' + format(totals(plan).income) + ' funding across ' + plan.sources.length + ' sources, ' + plan.expenses.length + ' expenses, ' + format(totals(plan).remaining) + ' remaining.';
     $('restore-preview').hidden = false;
     feedback('Valid backup. Review the preview before restoring.');
   } catch (error) {
@@ -261,29 +246,18 @@ $('cancel-restore').addEventListener('click', () => {
   hideRestore();
   feedback('Restore canceled. Your current plan is unchanged.');
 });
-$('confirm-restore').addEventListener('click', () => {
-  if (!pendingRestore) return;
+
+$('confirm-restore').addEventListener('click',()=>{
+  if(!pendingRestore)return;
   try {
-    const next = validatePlan(pendingRestore);
-    // Persist the current plan before attempting the replacement. If either
-    // write fails, the current in-memory plan is never replaced.
-    localStorage.setItem(PREVIOUS_KEY, JSON.stringify(validatePlan(state)));
-    localStorage.setItem(KEY, JSON.stringify(next));
-    state = next;
-    $('income').value = state.income ? decimal(state.income) : '';
-    $('income-error').textContent = '';
-    $('storage-status').textContent = 'Saved only in this browser. No account or bank connection.';
-    hideRestore();
-    render();
-    updatePrevious();
-    feedback('Backup restored. You can export your previous plan below.');
-  } catch (error) {
-    updatePrevious();
-    feedback('Restore failed. Your current plan is unchanged. Browser storage may be unavailable.', true);
-  }
+    if(loadError)throw Error('Unreadable stored data must be recovered before replacement.');
+    const next=validatePlan(pendingRestore);
+    localStorage.setItem(PREVIOUS_KEY,JSON.stringify(validatePlan(state)));
+    localStorage.setItem(KEY,JSON.stringify(next));state=next;
+    hideRestore();render();updatePrevious();feedback('Backup restored. You can export your previous plan below.');
+  }catch(e){updatePrevious();feedback('Restore failed. Your current plan is unchanged. '+e.message,true);}
 });
-updatePrevious();
-render();
+updatePrevious();render();
 </script>
 </body>
 </html>
